@@ -12,7 +12,7 @@ function Video({ v, tone }) {
     <figure className="video">
       <div className="frame">
         {on ? <iframe src={`https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0`} title={`${v.name} talks about working with Pro Agent VA`} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
-          : <button type="button" onClick={() => setOn(true)} aria-label={`Play ${v.name}'s video`}><img src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt="" loading="lazy" width="480" height="360" /><span className="playb"><Icon name="play" /></span></button>}
+          : <button type="button" onClick={() => setOn(true)} aria-label={`Play ${v.name}'s video`}><img src={`https://i.ytimg.com/vi/${v.id}/oar2.jpg`} alt="" loading="lazy" width="1080" height="1920" style={{ "--top": `${-v.top}%` }} /><span className="playb"><Icon name="play" /></span></button>}
       </div>
       <blockquote><Quote q={v.quote} tone={tone} /></blockquote>
       <figcaption><b>{v.name}</b>{v.role}</figcaption>

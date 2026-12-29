@@ -80,7 +80,7 @@ export default function Hero() {
             <a className="more" href="#process">See how it works</a>
           </div>
           <a className="proof" href="#reviews">
-            <img src={`https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`} alt="" width="76" height="43" />
+            <span className="avatar"><img src={`https://i.ytimg.com/vi/${v.id}/hq2.jpg`} alt="" width="480" height="360" style={{ "--face": v.face / 100 }} /></span>
             <span key={v.id} className="fade"><b>“{v.short}”</b><span>{v.name}, {v.role}</span></span>
           </a>
         </div>
