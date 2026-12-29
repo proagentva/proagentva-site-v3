@@ -57,7 +57,7 @@ export default function Audit() {
             <div className="fields">{field("name", "Your name", "text", "name")}{field("phone", "Phone", "tel", "tel")}{field("email", "Email", "email", "email")}</div>
             <input className="trap" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" value={f.botcheck} onChange={set("botcheck")} />
             {state === "error" && <p className="err wide" role="alert">That didn't send. Try again, or email us at <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>}
-            <button className="btn amber big" type="submit" disabled={state === "sending"}>{state === "sending" ? "Sending…" : "Get my free audit"}</button>
+            <button className="btn amber xl" type="submit" disabled={state === "sending"}>{state === "sending" ? "Sending…" : "Get my free audit"}</button>
             <p className="fine">No pressure to hire us.{calc ? " We'll include your calculator numbers." : ""} <a href={PRIVACY}>Privacy policy</a></p>
           </form>
         )}
