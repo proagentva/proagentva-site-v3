@@ -2,79 +2,20 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Pro Agent VA | You're not short on leads. You're losing them.</title>
-    <meta name="description" content="A seller is calling. Answer, or let it ring, and see what happens to the lead. Managed operations, growth and technology for real estate businesses." />
-    <meta name="theme-color" content="#0b0e14" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pro Agent VA | We run your real estate operations</title>
+    <meta name="description" content="You close the deals. We run the rest. Seller calls, follow-up, marketing, closings and custom software for U.S. real estate businesses, run by one managed team." />
+    <meta name="theme-color" content="#0F2E66" />
     <meta name="robots" content="noindex" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preload" as="image" href="/scene/l-ringing.webp" media="(min-aspect-ratio: 1/1)" fetchpriority="high" />
-    <link rel="preload" as="image" href="/scene/p-ringing.webp" media="(max-aspect-ratio: 9999/10000)" fetchpriority="high" />
-    <script type="module" src="/src/main.js"></script>
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="You close the deals. We run the rest." />
+    <meta property="og:description" content="Seller calls, follow-up, marketing, closings and custom software for U.S. real estate businesses." />
   </head>
   <body>
-    <a class="to-main" href="#stage">Skip to content</a>
-    <header>
-      <a class="logo" href="/" aria-label="Pro Agent VA Services, home">
-        <img src="/logo-mark.webp" alt="" width="44" height="44" />
-        <span>Pro Agent VA</span>
-      </a>
-      <a class="tel" href="tel:+19145406210">(914) 540-6210</a>
-      <a class="btn small" data-cta href="https://proagentva-site-design6-pro-agent-va.vercel.app/free-audit">Free audit</a>
-    </header>
-
-    <main id="stage" data-state="ringing">
-      <div class="scene" role="img" aria-label="A two-story house at night. One window is lit, and someone inside is making a phone call.">
-        <picture>
-          <source media="(max-aspect-ratio: 9999/10000)" srcset="/scene/p-ringing.webp" />
-          <img class="poster" src="/scene/l-ringing.webp" alt="" />
-        </picture>
-        <canvas aria-hidden="true"></canvas>
-        <div class="shade" aria-hidden="true"></div>
-      </div>
-
-      <section class="panel ringing" aria-label="Incoming call">
-        <p class="status"><span class="dot" aria-hidden="true"></span>A seller is calling you <span class="timer" aria-hidden="true">0:00</span></p>
-        <h2 class="address">128 Maple St</h2>
-        <p class="hint" aria-live="polite">Wants to talk about selling the house.</p>
-        <div class="actions">
-          <button class="btn answer" type="button" data-do="answer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 2.6 9.3 2l2 5-2.300 1.900a13 13 0 0 0 6.100 6.100L17 12.700l5 2-.6 2.700A3.300 3.300 0 0 1 18.200 20C10.400 20 4 13.600 4 5.800a3.300 3.300 0 0 1 2.600-3.200Z"/></svg>Answer</button>
-          <button class="btn quiet" type="button" data-do="ignore">Let it ring</button>
-        </div>
-      </section>
-
-      <section class="panel talking" aria-label="Sample call" hidden>
-        <p class="status"><span class="dot on" aria-hidden="true"></span>On the call</p>
-        <div class="captions" aria-live="polite"><p class="ask"></p><p class="reply"></p></div>
-        <dl class="notes"></dl>
-      </section>
-
-      <section class="panel losing" aria-live="polite" hidden><p class="beat"></p></section>
-
-      <section class="panel end missed-end" hidden>
-        <h1>You’re not short on leads. <em>You’re losing them.</em></h1>
-        <p class="lead">We answer, qualify and follow up on every seller lead.</p>
-        <div class="actions">
-          <a class="btn" data-cta href="https://proagentva-site-design6-pro-agent-va.vercel.app/free-audit">Get your free operations audit</a>
-          <button class="btn quiet" type="button" data-do="answer">Go back and answer</button>
-        </div>
-      </section>
-
-      <section class="panel end answered-end" hidden>
-        <h2>Every seller who calls you should get this.</h2>
-        <p class="lead">One call, four answers, and your notes are ready for the offer.</p>
-        <div class="actions">
-          <a class="btn" data-cta href="https://proagentva-site-design6-pro-agent-va.vercel.app/free-audit">Get your free operations audit</a>
-          <button class="btn quiet" type="button" data-do="ignore">See what happens if you miss it</button>
-        </div>
-      </section>
-
-      <div class="corner">
-        <button type="button" class="textlink" data-do="sound" aria-pressed="false">Turn sound on</button>
-        <button type="button" class="textlink" data-do="skip">Skip intro</button>
-      </div>
-    </main>
+    <div id="root"><!--app--></div>
+    <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

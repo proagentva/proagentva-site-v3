@@ -1,8 +1,6 @@
-# Pro Agent VA — version 3 (the ringing house)
+# Pro Agent VA — version 3
 
-A preview of the opening only. The page is an incoming call from a seller at 128 Maple St. Answer it, or let it ring, and the house reacts.
-
-Separate from the live site and from `proagentva-site-design6`. Every page carries `noindex`.
+One-page site for Pro Agent VA. Separate from the live site and from `proagentva-site-design6`. It carries `noindex` until launch.
 
 ```bash
 npm install
@@ -10,13 +8,13 @@ npm run dev
 npm run build
 ```
 
-- `index.html` — all the words
-- `src/main.js` — the story: ringing, missed, answered, both endings, optional sound
-- `src/scene.js` — adds the light layers together in WebGL and switches rooms on and off
-- `src/scene-meta.json` — brightness and framing for each set, written by the converter
-- `public/scene` — one picture per light (`l-` wide screens, `p-` phones)
-- `render/house.py` — the 3D house, in Blender (Python). `render/convert.py` turns its output into `public/scene`
+- `src/content/site.js` — clients, quotes, team and the "off your plate" list. Only facts Saif has confirmed go here.
+- `src/content/faq.js` — questions
+- `src/sections/` — one file per section, in page order in `src/App.jsx`
+- `src/ui/House.jsx` — the house shape from the logo, used for every bullet, chart and marker
+- `src/lib/lead.jsx` — remembers what the visitor picked and sends it with the audit form
+- `public/apps/` — real screens of Get ARV and CRM Pro, taken with sample data
 
-Render again: `python house.py cams=l,p jobs=base,call,base+sign,porch,main,up1,up2,garage pre=f_ fmt=exr spp=40`, then `python convert.py f_`.
+Every push to `main` updates the preview: https://proagentva-site-v3.vercel.app
 
-The call in the "Answer" path is a written example. A real recording can replace it.
+The earlier ringing-house opening is kept on the `ringing-house` branch.
