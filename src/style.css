@@ -141,3 +141,13 @@ h1, h2.address, .end h2, .beat, .reply { font-family: var(--display); font-weigh
   .end .actions .btn { min-height: 50px; }
   .corner { bottom: 8px; }
 }
+/* Upright tablets: squatter than a phone, so size the words by height */
+@media (min-aspect-ratio: 6/10) and (max-aspect-ratio: 9999/10000) {
+  .address { font-size: min(22.6vw, 11.5vh); }
+  .reply { font-size: min(11.7vw, 6.4vh); }
+  .captions { min-height: 13vh; }
+  .notes dd { min-height: 0; }
+  .end h1, .end h2 { font-size: min(13.7vw, 7vh); }
+  .end .lead { margin-top: 14px; }
+  .end .actions { flex-direction: row; margin-top: 20px; }
+}
