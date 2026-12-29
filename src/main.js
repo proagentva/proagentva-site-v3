@@ -21,9 +21,18 @@ const CALL = [
 let scene = null, timers = [], run = 0;
 const after = (ms, fn) => { const id = run; timers.push(setTimeout(() => id === run && fn(), ms)); };
 const clear = () => { run++; timers.forEach(clearTimeout); timers = []; main.classList.remove("buzz"); ring(false); };
-const lights = (levels, speed) => { for (const [k, v] of Object.entries(levels)) scene?.light(k, v, speed); };
+const wanted = {}; // last level asked for, so a scene that loads late catches up
+const lights = (levels, speed) => { for (const [k, v] of Object.entries(levels)) { wanted[k] = v; scene?.light(k, v, speed); } };
+// Without WebGL the story is told with still pictures.
+const STILLS = { ringing: "ringing", "missed-end": "sold-poster", "answered-end": "lit" };
+function still(name) {
+  if (scene || !name) return;
+  $(".scene source").srcset = `/scene/p-${name}.webp`;
+  $(".scene .poster").src = `/scene/l-${name}.webp`;
+}
 function show(state, focus) {
   main.dataset.state = state;
+  still(STILLS[state]);
   $("[data-do=skip]").textContent = state === "talking" ? "Skip to the end" : "Skip intro";
   for (const [k, el] of Object.entries(panels)) el.hidden = k !== state;
   if (focus) { const h = $("h1, h2, .btn", panels[state]); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); h.style.outline = "none"; } }
@@ -95,7 +104,7 @@ function answered(byUser = true) {
       const row = notes.children[i];
       row.classList.add("got");
       $("dd", row).textContent = c.note[1];
-      c.lights.forEach((l) => scene?.light(l, 1, 4.5));
+      lights(Object.fromEntries(c.lights.map((l) => [l, 1])), 4.5);
     });
     after(3500, step);
   };
@@ -127,5 +136,5 @@ createScene(sceneEl, meta).then((s) => {
   if (!s) return;
   const st = main.dataset.state;
   if (st === "ringing") { s.zoom(1, true); s.zoom(1.17); }
-  else if (st === "missed-end") lights({ call: 0, sold: 1 });
+  else lights({ ...wanted });
 }).catch((err) => console.warn("Scene fell back to a still picture:", err.message));

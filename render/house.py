@@ -254,7 +254,7 @@ def far(x,y,w):
     box(x,x+w,y,y+6,0,4.6,siding);v=[(x-.3,y-.3,4.5),(x+w+.3,y-.3,4.5),(x+w+.3,y+3,7),(x-.3,y+3,7)];slope(*v)
 far(-31,6,8);far(17.5,5,9)
 # ---------- yard sign
-sx,sy=1.35,-6.7
+sx,sy=.35,-6.7
 SG=[]
 SG+=[box(sx-.05,sx+.05,sy-.05,sy+.05,0,1.95,trim,.01),box(sx-.02,sx+1.22,sy-.04,sy+.04,1.72,1.8,trim,.01),blob((sx,sy,2.0),.07,trim)]
 pan=mat('panel','#F3F1EC',.4);SG.append(box(sx+.14,sx+1.12,sy-.022,sy+.022,.86,1.56,pan,.01));sold=mat('sold','#D2431A',.45)
@@ -287,7 +287,7 @@ for x in(gd[0]-.32,gd[1]+.32): lantern(x,gy,2.0,emis('garage',box(0,0,0,0,0,0,No
 area('garage',(7.8,3,2.9),2.5,70,WARM)
 lantern(-1.02,0,2.15,emis('porch',box(-1.07,-.97,-.18,-.08,2.0,2.25,None),'#FFD09A',26));point('porch',(-1.02,-.34,2.12),34,WARM,.06)
 o=emis('porch',cyl((-2.9,-1.2,2.86),(-2.9,-1.2,2.94),.13,None),'#FFD09A',9);point('porch',(-2.9,-1.2,2.75),30,WARM,.1)
-d=bpy.data.lights.new('s','SPOT');d.energy=330;d.color=lin('#FFF0DC')[:3];d.spot_size=.62;d.spot_blend=.6;d.shadow_soft_size=.04;o=bpy.data.objects.new('s',d);o.location=(sx+.8,sy-2.2,.12);o.rotation_euler=(Vector((sx+.8,sy,1.55))-Vector(o.location)).to_track_quat('-Z','Y').to_euler();C.objects.link(o);L('sign',o)
+d=bpy.data.lights.new('s','SPOT');d.energy=330;d.color=lin('#FFF0DC')[:3];d.spot_size=.5;d.spot_blend=.8;d.shadow_soft_size=.04;o=bpy.data.objects.new('s',d);o.visible_camera=False;o.location=(sx+.8,sy-2.4,4.2);o.rotation_euler=(Vector((sx+.8,sy,1.55))-Vector(o.location)).to_track_quat('-Z','Y').to_euler();C.objects.link(o);L('sign',o)
 # moon and sky = base
 d=bpy.data.lights.new('m','SUN');d.energy=.34;d.color=lin('#9FB9E8')[:3];d.angle=.02;o=bpy.data.objects.new('m',d);o.rotation_euler=(math.radians(52),math.radians(-18),math.radians(-38));C.objects.link(o);L('base',o)
 area('base',(-19,-10,7.5),1.0,260,'#FFB06A',(math.radians(35),math.radians(-35),0))

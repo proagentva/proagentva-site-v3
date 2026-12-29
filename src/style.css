@@ -47,7 +47,7 @@ h1, h2.address, .end h2, .beat, .reply { font-family: var(--display); font-weigh
 .status { display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 650; color: var(--window); }
 .dot { width: 13px; height: 13px; border-radius: 50%; background: var(--porch); }
 .timer { color: var(--mist); font-variant-numeric: tabular-nums; font-weight: 500; }
-.address { margin: 14px 0 0 -.02em; font-size: clamp(82px, 10.4vw, 190px); white-space: nowrap; }
+.address { margin: 14px 0 0 -.02em; font-size: clamp(78px, 9vw, 172px); white-space: nowrap; }
 .hint { margin-top: 20px; font-size: 24px; color: var(--bone); min-height: 1.45em; }
 .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
 .answer { position: relative; min-width: 200px; }
@@ -75,7 +75,7 @@ h1, h2.address, .end h2, .beat, .reply { font-family: var(--display); font-weigh
 .notes .got { border-color: var(--window); }
 .notes .got dd { animation: arrive .5s; }
 
-.end h1, .end h2 { font-size: clamp(62px, 7.1vw, 132px); max-width: 6.4em; }
+.end h1, .end h2 { font-size: clamp(58px, 6.4vw, 124px); max-width: 6.4em; }
 .end h2 { max-width: 5.3em; }
 .end em { font-style: normal; display: block; white-space: nowrap; color: var(--porch); }
 .end .lead { margin-top: 26px; font-size: clamp(20px, 1.6vw, 25px); line-height: 1.4; max-width: 21em; text-wrap: balance; }
@@ -118,6 +118,12 @@ h1, h2.address, .end h2, .beat, .reply { font-family: var(--display); font-weigh
   .panel { padding-top: 88px; padding-bottom: 66px; }
   .address { font-size: clamp(76px, 22vh, 170px); } .beat { font-size: 17vh; } .end h1, .end h2 { font-size: 14.5vh; } .reply { font-size: 13vh; }
   .captions { min-height: 29vh; } .actions { margin-top: 20px; } .end .lead { margin-top: 14px; font-size: 19px; }
+}
+/* Tablets on their side: keep words off the lit porch */
+@media (min-aspect-ratio: 1/1) and (max-width: 1240px) {
+  .notes { max-width: 34vw; }
+  .ask { font-size: 18px; }
+  .end .actions { flex-direction: column; align-items: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 /* Small phones */
